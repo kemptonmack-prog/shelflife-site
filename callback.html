@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Shelf Life Studio: authorisation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Authorisation received</h1>
+  <p id="msg">You can close this page. Shelf Life Studio will finish connecting to TikTok.</p>
+</main>
+<script>
+  // This page sends nothing anywhere. It only reports an error TikTok returned, if any.
+  var p = new URLSearchParams(location.search);
+  if (p.get('error')) {
+    document.getElementById('msg').textContent = 'TikTok returned an error: ' + p.get('error') + '. Authorisation did not complete.';
+  }
+</script>
+</body>
+</html>
